@@ -4,9 +4,24 @@
 
   const menuBtn = document.getElementById("menuBtn");
   const mainNav = document.getElementById("mainNav");
+
+  const closeMenu = () => {
+    if (!menuBtn || !mainNav) return;
+    mainNav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  };
+
   menuBtn?.addEventListener("click", () => {
     const open = mainNav?.classList.toggle("open");
     menuBtn.setAttribute("aria-expanded", String(Boolean(open)));
+  });
+
+  mainNav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
   });
 
   const symptoms = {

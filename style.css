@@ -107,7 +107,7 @@ header.site-header {
   font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.9rem;
 }
 
-.brand > span:last-child { min-width: 0; }
+.brand-text { min-width: 0; }
 .brand strong { display: block; font-size: 0.94rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand small { display: block; color: var(--muted); font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -143,7 +143,7 @@ nav.main-nav a:hover { color: var(--accent); }
 .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
 .btn-ghost:hover { border-color: rgba(245, 158, 11, 0.55); color: var(--accent); }
 
-/* Hamburger dugme (čista 3-linija -> X bez apsolutnog haosa) */
+/* Hamburger dugme */
 .menu-btn {
   display: none;
   width: 44px;
@@ -262,6 +262,15 @@ h1 { font-size: clamp(1.9rem, 5.8vw, 3.05rem); line-height: 1.12; letter-spacing
 .bento-card:hover { border-color: rgba(245, 158, 11, 0.5); transform: translateY(-2px); }
 .bento-card.span-2 { grid-column: span 2; }
 .bento-photo { background: linear-gradient(145deg, rgba(245, 158, 11, 0.14), var(--surface)); }
+.bento-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 4px;
+  display: block;
+}
 .bento-card .top { display: flex; justify-content: space-between; align-items: center; }
 .bento-card .tag { font-size: 0.72rem; color: var(--accent); }
 .bento-card h3 { font-size: 1.08rem; }
@@ -388,6 +397,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 28px 0; color
   .cta-row .btn { width: 100%; }
   .bento, .cases-grid, .steps-grid, .trust-grid, .faq-grid, .gallery-grid { grid-template-columns: 1fr; }
   .bento-card.span-2 { grid-column: span 1; }
+  .bento-thumb { aspect-ratio: 16 / 9; }
   .mobile-dock { display: grid; }
 }
 
